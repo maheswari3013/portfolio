@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 const BADGE_STYLES = {
   orange: undefined,
   cyan: {
@@ -13,6 +15,17 @@ const BADGE_STYLES = {
 };
 
 export default function TimelineSection({ id, sectionClass, subtitle, title, items }) {
+  const [previewItem, setPreviewItem] = useState(null);
+
+  useEffect(() => {
+    if (!previewItem) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setPreviewItem(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [previewItem]);
+
   return (
     <section id={id} className={sectionClass}>
       <div className="section-container">
@@ -57,6 +70,24 @@ export default function TimelineSection({ id, sectionClass, subtitle, title, ite
                   </ul>
                 )}
 
+                {item.certificateUrl && (
+                  <div className="cert-action-row">
+                    <button
+                      type="button"
+                      className="project-btn btn-secondary-outline cert-preview-btn"
+                      onClick={() => setPreviewItem(item)}
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path
+                          fill="currentColor"
+                          d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"
+                        />
+                      </svg>
+                      View Certificate
+                    </button>
+                  </div>
+                )}
+
                 {item.scoreLabel && (
                   <div className="timeline-gpa">
                     {item.scoreLabel}{' '}
@@ -68,6 +99,50 @@ export default function TimelineSection({ id, sectionClass, subtitle, title, ite
           ))}
         </div>
       </div>
+
+      {previewItem && (
+        <div
+          className="cert-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${previewItem.title} Certificate`}
+          onClick={() => setPreviewItem(null)}
+        >
+          <div className="cert-modal-card glass-card" onClick={(e) => e.stopPropagation()}>
+            <div className="cert-modal-header">
+              <div>
+                <h4>{previewItem.title}</h4>
+                <p>{previewItem.organization}</p>
+              </div>
+              <button
+                type="button"
+                className="cert-modal-close"
+                aria-label="Close certificate preview"
+                onClick={() => setPreviewItem(null)}
+              >
+                &times;
+              </button>
+            </div>
+            <div className="cert-modal-body">
+              <img
+                src={previewItem.certificateUrl}
+                alt={`${previewItem.title} - ${previewItem.organization}`}
+                className="cert-modal-img"
+              />
+            </div>
+            <div className="cert-modal-footer">
+              <a
+                href={previewItem.certificateUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="project-btn btn-primary-outline cert-preview-btn"
+              >
+                Open Full Image
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

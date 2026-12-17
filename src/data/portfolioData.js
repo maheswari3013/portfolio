@@ -109,15 +109,16 @@ export const EXPERIENCE_ITEMS = [
     badge: { text: '180 Hours Training', variant: 'cyan' },
     title: 'MERN Stack Development Intern',
     organization: 'The Skill Shop – Internship-Based Training Program',
-    meta: 'Certificate ID: TSS/MERN/2026/547 | BITS (Autonomous), Visakhapatnam',
+    meta: 'Certificate ID: TSS/MERN/2026/547 | Baba Institute of Technology and Sciences (Autonomous), Visakhapatnam, A.P., India',
+    certificateUrl: '/certificates/skillshop-mern-internship.jpg',
     highlights: [
       {
         label: 'Hands-On MERN Stack Training',
-        text: 'Completed 180 hours of comprehensive training and practical application across MongoDB, Express.js, React.js, and Node.js.',
+        text: 'Completed 180 hours of comprehensive training classes and hands-on practice across MongoDB, Express.js, React.js, and Node.js.',
       },
       {
         label: 'Full-Stack Delivery',
-        text: 'Built component-driven UIs, integrated RESTful APIs, implemented database workflows, and collaborated using Git/GitHub version control.',
+        text: 'Built component-driven UIs, integrated RESTful APIs, applied concepts in real-world scenarios, and collaborated using Git/GitHub version control.',
       },
     ],
   },

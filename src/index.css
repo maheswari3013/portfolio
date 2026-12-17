@@ -1085,6 +1085,100 @@ section {
   font-size: 1rem;
 }
 
+.cert-action-row {
+  margin-top: 16px;
+}
+
+.cert-preview-btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  background: transparent;
+}
+
+.cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cert-modal-card {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: none !important;
+}
+
+.cert-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cert-modal-header h4 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  color: var(--c-heading);
+  margin-bottom: 2px;
+}
+
+.cert-modal-header p {
+  font-size: 0.85rem;
+  color: var(--c-text-muted);
+}
+
+.cert-modal-close {
+  background: var(--c-btn-sec-bg);
+  border: 1px solid var(--c-border);
+  color: var(--c-heading);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cert-modal-close:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+.cert-modal-body {
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--c-surface-subtle);
+  border: 1px solid var(--c-border);
+  padding: 10px;
+}
+
+.cert-modal-img {
+  max-width: 100%;
+  max-height: 65vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.cert-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* ==========================================================================
    CONTACT SECTION
    ========================================================================== */
