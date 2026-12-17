@@ -8,8 +8,10 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { CERTIFICATION_ITEMS, EDUCATION_ITEMS, EXPERIENCE_ITEMS } from './data/portfolioData';
 import { useScrollReveal } from './hooks/useScrollReveal';
+import { useTheme } from './hooks/useTheme';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   useScrollReveal();
 
   return (
@@ -20,7 +22,7 @@ export default function App() {
         <div className="blob blob-cyan" />
       </div>
 
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Hero />
       <About />
       <Skills />

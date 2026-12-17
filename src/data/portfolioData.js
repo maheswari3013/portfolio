@@ -198,7 +198,6 @@ export const PROJECTS = [
       },
     ],
     tags: ['React.js', 'Node.js', 'Express', 'MongoDB', 'REST API', 'JWT Auth'],
-    demoUrl: 'https://minisocialmediaclient.vercel.app/',
     codeUrl: 'https://github.com/maheswari3013/mini_social_media_client',
     visual: {
       gridBorderColor: 'rgba(139, 92, 246, 0.3)',
@@ -237,7 +236,6 @@ export const PROJECTS = [
       },
     ],
     tags: ['WebRTC', 'Socket.io', 'React.js', 'Node.js', 'Express', 'HTML5 Canvas'],
-    demoUrl: 'https://realtime-communication-client.vercel.app/',
     codeUrl: 'https://github.com/maheswari3013/realtime_communication_client-',
     visual: {
       gridBorderColor: 'rgba(6, 182, 212, 0.3)',
@@ -272,7 +270,6 @@ export const PROJECTS = [
       },
     ],
     tags: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Kanban', 'REST API'],
-    demoUrl: 'https://management-tool-client-kappa.vercel.app/',
     codeUrl: 'https://github.com/maheswari3013/management_tool_client-',
     visual: {
       gridBorderColor: 'rgba(255, 153, 0, 0.3)',
